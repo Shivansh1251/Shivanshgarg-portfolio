@@ -1,56 +1,51 @@
-import {AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, HostListener, OnInit} from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-declare var data : any;
+declare const data: {
+  About: {
+    NavTabs: { id: string; name: string }[];
+    experience: { role: string; organization: string; period: string; location: string; highlights: string[] }[];
+    education: { degree: string; college: string; duration: string; percentage: string }[];
+    name: string;
+    image: string;
+    about: { 'tech-stats': string; bio: string; 'IDE, Editors & Tools': string[] };
+    skills: { skill: string; progress: string }[][];
+  };
+};
 
 @Component({
-    selector: 'app-about',
-    templateUrl: './about.component.html',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    styleUrls: ['./about.component.css'],
-    standalone: false
+  selector: 'app-about',
+  templateUrl: './about.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrls: ['./about.component.css'],
+  standalone: false
 })
+export class AboutComponent {
+  readonly aboutData = data.About;
+  readonly jobs = this.aboutData.experience.map(job => ({
+    title: job.role, organization: job.organization,
+    period: job.period + ' · ' + job.location, details: job.highlights
+  }));
+  readonly schools = this.aboutData.education.map(school => ({
+    title: school.degree, organization: school.college,
+    period: school.duration, details: [school.percentage]
+  }));
+  activeIndex = 0;
 
-export class AboutComponent implements OnInit,AfterViewInit {
-	public aboutData = data["About"];
-	public activeTab = "story";
-	public selector : any;
+  get activeTab() {
+    return this.aboutData.NavTabs[this.activeIndex].id;
+  }
 
-	public activeElements : any = {};
-
-	constructor(public changeDetectorRef: ChangeDetectorRef) {
-		changeDetectorRef.detach();
-	}
-
-	ngOnInit(): void {
-		this.changeDetectorRef.detectChanges();
-	}
-	ngAfterViewInit() {
-		for(const tab of this.aboutData['NavTabs']){
-			if(!this.activeElements[tab.id]){
-				this.activeElements[tab.id] = document.getElementById(tab.id+'-tab')!!;
-			}
-			this.activeElements[tab.id].addEventListener('click',(event : any) => event.preventDefault());
-		}
-
-		this.changeActiveTab(this.activeTab);
-	}
-
-	@HostListener('window:resize', ['$event'])
-	onWindowResize() {
-		this.updateSelector(this.activeTab);
-	}
-
-	public changeActiveTab(tab : string) {
-		this.updateSelector(tab);
-		this.activeTab = tab;
-		this.changeDetectorRef.detectChanges();
-	}
-
-	public updateSelector(tab : string) {
-		if(!this.selector){
-			this.selector = document.getElementById('selector');
-		}
-		this.selector.style.width = `${this.activeElements[tab].offsetWidth}px`;
-		this.selector.style.left = `${this.activeElements[tab].offsetLeft}px`;
-	}
+  onTabKey(event: KeyboardEvent, index: number) {
+    const tabs = this.aboutData.NavTabs;
+    switch (event.key) {
+      case 'ArrowLeft': index = (index + tabs.length - 1) % tabs.length; break;
+      case 'ArrowRight': index = (index + 1) % tabs.length; break;
+      case 'Home': index = 0; break;
+      case 'End': index = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    this.activeIndex = index;
+    document.getElementById(this.activeTab + '-tab')?.focus();
+  }
 }

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <title>Hank – Enterprise Knowledge Platform</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#101933"/><stop offset="1" stop-color="#254a64"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <g stroke="#62e2cd" stroke-width="4" fill="#17304b">
+    <path d="M340 115 400 80 460 115 460 185 400 220 340 185Z M340 115 400 150 460 115 M400 150V220"/>
+    <circle cx="340" cy="115" r="10"/><circle cx="460" cy="115" r="10"/><circle cx="400" cy="220" r="10"/>
+    <circle cx="400" cy="150" r="13" fill="#62e2cd"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial,sans-serif">
+    <text x="400" y="335" font-size="98" font-weight="700" fill="white">Hank</text>
+    <text x="400" y="398" font-size="34" fill="#b8f3eb">Enterprise Knowledge Platform</text>
+  </g>
+</svg>

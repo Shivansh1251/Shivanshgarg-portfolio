@@ -13,8 +13,6 @@ declare var WOW : any;
 export class ApplicationComponent implements OnInit {
 	public checkScreenSize : boolean = screen.width >= 768;
 
-	constructor() {}
-
 	ngOnInit(){
 		if(this.checkScreenSize) {
 			loadExternalResource("assets/js/wow.min.js").then(() => {
