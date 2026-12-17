@@ -47,7 +47,7 @@ Optimized experience across all devices:
 ## 🌟 **Featured Projects**
 
 - **[DoodleSync](https://github.com/Shivansh1251/DoodleSync)** - Real-time collaborative drawing application
-- **[GitMate-AIAgent](https://github.com/Shivansh1251/GitMate-AIAgent)** - AI-powered GitHub assistant
+- **[GitMate](https://github.com/Shivansh1251/GitMate-Data-Backup)** - Python tool for scheduling file backups to GitHub
 - **[Dreamscape](https://github.com/Shivansh1251/Dreamscape)** - Creative digital experience platform
 
 ## 💻 **What I Do**
