@@ -25,7 +25,7 @@ Welcome to my digital space! I'm a passionate developer who loves creating scala
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 
-## � **Responsive Design**
+## 📱 **Responsive Design**
 
 Optimized experience across all devices:
 - 📱 **Mobile First**: Seamless mobile experience
@@ -33,7 +33,7 @@ Optimized experience across all devices:
 - 🎨 **Modern UI**: Clean, professional design with smooth animations
 - 🌙 **Theme Support**: Light and dark mode compatibility
 
-## � **Connect With Me**
+## 📬 **Connect With Me**
 
 <div align="center">
 
@@ -50,7 +50,7 @@ Optimized experience across all devices:
 - **[GitMate-AIAgent](https://github.com/Shivansh1251/GitMate-AIAgent)** - AI-powered GitHub assistant
 - **[Dreamscape](https://github.com/Shivansh1251/Dreamscape)** - Creative digital experience platform
 
-## � **What I Do**
+## 💻 **What I Do**
 
 ```javascript
 const shivansh = {
@@ -62,7 +62,7 @@ const shivansh = {
 };
 ```
 
-## � **GitHub Stats**
+## 📊 **GitHub Stats**
 
 <div align="center">
 
